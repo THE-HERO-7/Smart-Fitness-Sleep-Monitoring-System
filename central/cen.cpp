@@ -2,7 +2,7 @@
 #include <ArduinoBLE.h>
 
 // === CONFIGURATION ===
-// The TinyML Shield button is usually connected to Pin 2 (D2)
+// The TinyML Shield button is usually connected to Pin 13 (D13)
 const int SHIELD_BUTTON_PIN = 13; 
 
 // === BLE UUIDs (Must match Wearable) ===
@@ -17,7 +17,7 @@ BLECharacteristic commandCharacteristic;
 BLECharacteristic dataCharacteristic;
 
 bool isConnected = false;
-bool workoutMode = true; // We assume we start in workout mode
+bool workoutMode = true; //  we start in workout mode
 
 // Button Debounce logic
 int lastButtonState = HIGH;
@@ -142,7 +142,7 @@ void setup() {
   
   Serial.println("Central Unit (Shield) Starting...");
   
-  pinMode(SHIELD_BUTTON_PIN, INPUT_PULLUP); // Button on D2
+  pinMode(SHIELD_BUTTON_PIN, INPUT_PULLUP); // Button on D13
 
   if (!BLE.begin()) {
     Serial.println("BLE Failed!");
